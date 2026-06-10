@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0e1118">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Chess Quest — Learn Chess, Level Up</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ PROFILES ============ -->
+  <section class="screen center" id="screen-profiles">
+    <div class="logo">
+      <span class="logo-emoji">♞</span>
+      <h1>Chess Quest</h1>
+      <p class="tagline">Learn chess. Level up. Become a legend.</p>
+    </div>
+    <div class="profile-list" id="profile-list"></div>
+  </section>
+
+  <!-- ============ NEW PROFILE ============ -->
+  <section class="screen center" id="screen-new-profile">
+    <div class="panel">
+      <h2 style="text-align:center;margin-bottom:14px">Who's playing?</h2>
+      <input id="name-input" type="text" maxlength="14" placeholder="Your name" autocomplete="off">
+      <div id="avatar-row"></div>
+      <button class="btn primary" id="name-start" style="width:100%">Start the Quest! ♟️</button>
+      <button class="btn ghost small" id="name-back" style="width:100%;margin-top:8px">← Back</button>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="screen" id="screen-menu">
+    <div class="menu-top">
+      <div class="logo small"><span class="logo-emoji">♞</span><h1>Chess Quest</h1></div>
+      <div class="sound-toggles">
+        <button class="iconbtn" id="btn-music">🎵</button>
+        <button class="iconbtn" id="btn-sfx">🔊</button>
+      </div>
+    </div>
+
+    <div class="panel hud-panel">
+      <div class="hud-row">
+        <span id="menu-greet">👋 Hi!</span>
+        <span class="chip" id="menu-streak">📅 Day 1</span>
+      </div>
+      <div class="hud-row">
+        <span class="muted" id="menu-level">Lv 1 · Eager Pawn</span>
+        <span class="chip gold" id="menu-rating">🧩 500</span>
+      </div>
+      <div class="xpbar"><div id="menu-xp-fill" style="width:0%"></div></div>
+      <div class="xp-text" id="menu-xp-text"></div>
+    </div>
+
+    <div class="mode-list">
+      <button class="btn-big m-learn" id="btn-learn">
+        <span class="bb-emoji">🎓</span>
+        <span class="bb-text"><b>Learn</b><small id="learn-note">From first moves to checkmates</small></span>
+      </button>
+      <button class="btn-big m-puzzles" id="btn-puzzles">
+        <span class="bb-emoji">🧩</span>
+        <span class="bb-text"><b>Puzzles</b><small id="puzzles-note">Sharpen your tactics</small></span>
+      </button>
+      <button class="btn-big m-play" id="btn-play">
+        <span class="bb-emoji">⚔️</span>
+        <span class="bb-text"><b>Play vs Bot</b><small>Six rivals await you</small></span>
+      </button>
+      <button class="btn-big m-stats" id="btn-stats">
+        <span class="bb-emoji">📊</span>
+        <span class="bb-text"><b>My Stats</b><small>Ratings, records &amp; badges</small></span>
+      </button>
+      <button class="btn-big m-rewards" id="btn-rewards">
+        <span class="bb-emoji">🎨</span>
+        <span class="bb-text"><b>Rewards</b><small id="rewards-note">Boards &amp; pieces you've earned</small></span>
+      </button>
+    </div>
+
+    <button class="switch-link" id="btn-switch">👥 Switch player</button>
+  </section>
+
+  <!-- ============ CHAPTERS ============ -->
+  <section class="screen" id="screen-chapters">
+    <div class="top-bar">
+      <button class="back" id="chapters-back">←</button>
+      <h2>🎓 Learn — pick a chapter</h2>
+    </div>
+    <div class="card-list" id="chapter-list"></div>
+  </section>
+
+  <!-- ============ LESSONS (within a chapter) ============ -->
+  <section class="screen" id="screen-lessons">
+    <div class="top-bar">
+      <button class="back" id="lessons-back">←</button>
+      <h2 id="lessons-title">Chapter</h2>
+    </div>
+    <div class="card-list" id="lesson-list"></div>
+  </section>
+
+  <!-- ============ LESSON PLAYER ============ -->
+  <section class="screen wide" id="screen-lesson">
+    <div class="top-bar">
+      <button class="back" id="lesson-exit">✕</button>
+      <h2 id="lesson-name">Lesson</h2>
+      <button class="iconbtn" id="lesson-hint">💡</button>
+    </div>
+    <div class="caption-bar" id="lesson-caption"></div>
+    <div class="board-wrap" id="lesson-board"></div>
+    <div class="step-dots" id="lesson-dots"></div>
+    <div id="lesson-extra"></div>
+  </section>
+
+  <!-- ============ PUZZLE THEMES ============ -->
+  <section class="screen" id="screen-puzzles">
+    <div class="top-bar">
+      <button class="back" id="puzzles-back">←</button>
+      <h2>🧩 Puzzles</h2>
+      <span class="chip gold" id="puzzles-rating">🧩 500</span>
+    </div>
+    <div class="card-list" id="puzzle-themes"></div>
+  </section>
+
+  <!-- ============ PUZZLE PLAYER ============ -->
+  <section class="screen wide" id="screen-puzzle">
+    <div class="top-bar">
+      <button class="back" id="puzzle-exit">✕</button>
+      <h2 id="puzzle-title">Puzzle</h2>
+      <span class="chip" id="puzzle-streak">🔥 0</span>
+    </div>
+    <div class="caption-bar" id="puzzle-caption"></div>
+    <div class="board-wrap" id="puzzle-board"></div>
+    <div class="game-controls">
+      <button class="btn small" id="puzzle-hint-btn">💡 Hint</button>
+      <button class="btn small" id="puzzle-skip">⏭️ Skip</button>
+      <button class="btn small primary" id="puzzle-next" style="display:none">Next puzzle →</button>
+    </div>
+  </section>
+
+  <!-- ============ BOT PICKER ============ -->
+  <section class="screen" id="screen-bots">
+    <div class="top-bar">
+      <button class="back" id="bots-back">←</button>
+      <h2>⚔️ Choose your rival</h2>
+    </div>
+    <div class="card-list" id="bot-list"></div>
+    <div class="panel" id="bot-setup" style="display:none">
+      <div class="stats-head">
+        <span class="big-emoji" id="setup-face">🤖</span>
+        <div><b id="setup-name">Bot</b><br><span class="muted" id="setup-blurb"></span></div>
+      </div>
+      <p class="muted" style="margin:8px 0 6px">Play as:</p>
+      <div class="setup-row">
+        <button class="btn" id="setup-white">⚪ White</button>
+        <button class="btn" id="setup-random">🎲 Random</button>
+        <button class="btn" id="setup-black">⚫ Black</button>
+      </div>
+      <div class="toggle-row">
+        <span>💡 Learning aids (hints &amp; undo)</span>
+        <button class="switch" id="setup-aids"></button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-bottom:10px" id="setup-aids-note"></p>
+      <button class="btn primary" id="setup-start" style="width:100%">Start game</button>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="screen wide" id="screen-game">
+    <div class="top-bar">
+      <button class="back" id="game-exit">✕</button>
+      <h2 id="game-title">Game</h2>
+    </div>
+    <div class="nameplate" id="np-top">
+      <span class="np-avatar" id="np-top-avatar">🤖</span>
+      <span class="np-name" id="np-top-name">Bot</span>
+      <span class="np-tray" id="np-top-tray"></span>
+      <span class="np-diff" id="np-top-diff"></span>
+      <span class="np-think" id="np-think" style="display:none">thinking…</span>
+    </div>
+    <div class="board-wrap" id="game-board"></div>
+    <div class="nameplate" id="np-bottom">
+      <span class="np-avatar" id="np-bottom-avatar">🦊</span>
+      <span class="np-name" id="np-bottom-name">You</span>
+      <span class="np-tray" id="np-bottom-tray"></span>
+      <span class="np-diff" id="np-bottom-diff"></span>
+    </div>
+    <div class="move-strip" id="move-strip"></div>
+    <div class="game-controls">
+      <button class="btn small" id="game-hint">💡 Hint</button>
+      <button class="btn small" id="game-undo">↩️ Undo</button>
+      <button class="btn small" id="game-flip">🔄 Flip</button>
+      <button class="btn small danger" id="game-resign">🏳️ Resign</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="screen center" id="screen-results">
+    <div class="panel results-card">
+      <div id="results-emoji">🎉</div>
+      <h2 id="results-title">Great job!</h2>
+      <div id="results-lines"></div>
+      <div id="results-xp">+0 XP</div>
+      <button class="btn primary" id="results-again">Play again</button>
+      <button class="btn" id="results-menu">🏠 Menu</button>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="screen" id="screen-stats">
+    <div class="top-bar">
+      <button class="back" id="stats-back">←</button>
+      <h2>📊 My Stats</h2>
+    </div>
+    <div id="stats-body" style="display:flex;flex-direction:column;gap:14px"></div>
+    <button class="btn danger small" id="stats-reset" style="align-self:center">Erase this player's progress</button>
+  </section>
+
+  <!-- ============ REWARDS ============ -->
+  <section class="screen" id="screen-rewards">
+    <div class="top-bar">
+      <button class="back" id="rewards-back">←</button>
+      <h2>🎨 Rewards</h2>
+    </div>
+    <div id="rewards-body" style="display:flex;flex-direction:column;gap:14px"></div>
+  </section>
+
+  <div id="toast-wrap"></div>
+  <canvas id="confetti"></canvas>
+
+  <script src="js/lib/chess.js"></script>
+  <script src="js/data/badges.js"></script>
+  <script src="js/data/curriculum.js"></script>
+  <script src="js/data/puzzles.js"></script>
+  <script src="js/data/bots.js"></script>
+  <script src="js/pieces.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/play.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

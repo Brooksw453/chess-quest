@@ -1,0 +1,14 @@
+{
+  "name": "Chess Quest",
+  "short_name": "Chess Quest",
+  "description": "Learn chess from first moves to checkmates. Lessons, puzzles, bot battles, badges and more.",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1118",
+  "theme_color": "#0e1118",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
